@@ -5,15 +5,6 @@ description: User guides, R setup instructions, and CSV and function references 
   Albums Shiny app.
 summary: Explore annual album rankings, compare artists’ ratings, and find highly rated albums with
   no vinyl ownership mark.
-audiences:
-- title: For music fans
-  summary: Find a year’s top albums or look up an artist in the web app.
-  link_text: Explore albums and artists
-  link: '#use-the-app'
-- title: For developers and data contributors
-  summary: Run the Shiny app with R, edit the rankings CSV, or extend a feature.
-  link_text: Run the app locally
-  link: '#maintain-the-app'
 ---
 
 ## Understand the album rankings
@@ -46,33 +37,6 @@ The results reflect the albums, scores, and ownership marks in the collection. T
 {: aria-label="Web app tabs" }
 
 Try a search in [Explore albums and artists](#use-the-app).
-{: class="related" }
-
-## How the Shiny app works
-{: id="app-structure" class="topic-heading" }
-
-For R developers and data contributors
-{: class="audience" }
-
-`app.R` loads the packages and sources the project files. At startup, `app_ui.R` reads `data/album-rankings.csv` into `album_data`. The dataset supplies the artist and year choices in the interface as well as the records available to the analysis functions.
-
-When someone changes an input, `app_server.R` connects the selection to an R function. For example, the **Vinyl** menu supplies a rating cutoff, and `missing_vinyl()` returns the matching album rows for the table. Number One Albums and Artist Comparison follow input changes directly. The other analysis views run from their **Submit** controls.
-
-The app looks up artists by their exact names in the dataset. Consistent spelling and spacing keep an artist’s entries together across tables and charts. Edit the CSV in a local copy and restart the app to load the revised records.
-
-### Find the right file
-{: id="file-map" }
-
-| If you need to | Open |
-| --- | --- |
-| Check which packages and files the app loads | [`app.R`](https://github.com/UW-Example-Student/MyFavoriteAlbums/blob/76010ab5aa8d8e8c25cc00f87a753466dc413d03/app.R) |
-| Change a menu, label, slider, or table location | [`app_ui.R`](https://github.com/UW-Example-Student/MyFavoriteAlbums/blob/76010ab5aa8d8e8c25cc00f87a753466dc413d03/app_ui.R) |
-| Connect an input to a table, chart, or text output | [`app_server.R`](https://github.com/UW-Example-Student/MyFavoriteAlbums/blob/76010ab5aa8d8e8c25cc00f87a753466dc413d03/app_server.R) |
-| Change a filter, calculation, or plot | [Feature files in the R function reference](#r-reference) |
-| Update an album record or flag | [`data/album-rankings.csv`](https://github.com/UW-Example-Student/MyFavoriteAlbums/blob/76010ab5aa8d8e8c25cc00f87a753466dc413d03/data/album-rankings.csv) |
-{: aria-label="App source file map" }
-
-Set up a working copy in [Run the app locally](#local-setup).
 {: class="related" }
 
 ## Explore albums and artists
@@ -156,6 +120,33 @@ Open My Favorite Albums in a web browser. When the **Home** tab and welcome mess
 {: class="figure-caption" }
 
 If a result is missing, see [FAQ and glossary](#faq).
+{: class="related" }
+
+## How the Shiny app works
+{: id="app-structure" class="topic-heading" }
+
+For R developers and data contributors
+{: class="audience" }
+
+`app.R` loads the packages and sources the project files. At startup, `app_ui.R` reads `data/album-rankings.csv` into `album_data`. The dataset supplies the artist and year choices in the interface as well as the records available to the analysis functions.
+
+When someone changes an input, `app_server.R` connects the selection to an R function. For example, the **Vinyl** menu supplies a rating cutoff, and `missing_vinyl()` returns the matching album rows for the table. Number One Albums and Artist Comparison follow input changes directly. The other analysis views run from their **Submit** controls.
+
+The app looks up artists by their exact names in the dataset. Consistent spelling and spacing keep an artist’s entries together across tables and charts. Edit the CSV in a local copy and restart the app to load the revised records.
+
+### Find the right file
+{: id="file-map" }
+
+| If you need to | Open |
+| --- | --- |
+| Check which packages and files the app loads | [`app.R`](https://github.com/UW-Example-Student/MyFavoriteAlbums/blob/76010ab5aa8d8e8c25cc00f87a753466dc413d03/app.R) |
+| Change a menu, label, slider, or table location | [`app_ui.R`](https://github.com/UW-Example-Student/MyFavoriteAlbums/blob/76010ab5aa8d8e8c25cc00f87a753466dc413d03/app_ui.R) |
+| Connect an input to a table, chart, or text output | [`app_server.R`](https://github.com/UW-Example-Student/MyFavoriteAlbums/blob/76010ab5aa8d8e8c25cc00f87a753466dc413d03/app_server.R) |
+| Change a filter, calculation, or plot | [Feature files in the R function reference](#r-reference) |
+| Update an album record or flag | [`data/album-rankings.csv`](https://github.com/UW-Example-Student/MyFavoriteAlbums/blob/76010ab5aa8d8e8c25cc00f87a753466dc413d03/data/album-rankings.csv) |
+{: aria-label="App source file map" }
+
+Set up a working copy in [Run the app locally](#local-setup).
 {: class="related" }
 
 ## Run and maintain the app
@@ -252,52 +243,6 @@ For a data edit, compare the **Home** album count with `nrow(read.csv("data/albu
 Look up [CSV fields](#csv-reference) or [R function inputs and outputs](#r-reference).
 {: class="related" }
 
-## FAQ and glossary
-{: id="faq" class="topic-heading" }
-
-For music fans
-{: class="audience" }
-
-### Frequently asked questions
-
-#### Which tabs need Submit to show the first results?
-{: id="submit" }
-
-Select **Submit** in **Top Albums by Year**, **Artists’ Albums**, **Favorite Artists**, and **Vinyl**. **Number One Albums** and **Artist Comparison** follow your selections automatically.
-
-#### Why is an album or artist missing?
-{: id="missing-results" }
-
-Searches cover the records in the supplied rankings. Check the year or look up the artist by the name used in the collection. In **Favorite Artists**, lower the minimum album count or clear the EP and live-album exclusion. The app applies the minimum to qualifying releases and displays up to 15 artists.
-
-#### What does a point on Artist Comparison show?
-{: id="chart-points" }
-
-Each point represents one album’s recorded year and rating. Hover over a point to read the album title and artist as well. The lines join recorded releases for each artist.
-
-#### What qualifies for 9 and higher on Vinyl?
-{: id="vinyl-meaning" }
-
-A rating of at least 9 and a blank `Vinyl` field. The field reflects the ownership marks in the collection.
-
-#### What should I include in a bug report?
-{: id="report-a-problem" }
-
-Include the tab, your selections, what you expected, and what appeared. For a local copy, include the R Console error and say whether you edited the CSV. [Report an app issue](https://github.com/UW-Example-Student/MyFavoriteAlbums/issues).
-
-### Glossary
-{: id="glossary" }
-
-- **Rank.** An album’s position in its year’s list. Rank 1 is the top entry.
-- **Rating.** The numerical score recorded for an album. The supplied data uses whole numbers from 6 to 10.
-- **Average rating.** The arithmetic mean of the ratings for an artist’s included album entries.
-- **EP.** An extended play release. The CSV flags it with `EP`.
-- **Live album.** A live recording flagged with `Live` in the CSV.
-- **Vinyl ownership mark.** The lowercase `v` that marks an album as owned on vinyl in the collection.
-
-Return to [the tab guide](#app-tabs) or go to [the web app instructions](#use-the-app).
-{: class="related" }
-
 ## CSV field reference
 {: id="csv-reference" class="topic-heading" }
 
@@ -376,4 +321,60 @@ subset(missing_vinyl(9), Artist == "Cornershop")
 The calls show *OK Computer* at rank 1, Vampire Weekend’s average of 9.20, and Cornershop’s *When I Was Born for the Seventh Time* with a rating of 10.
 
 See [the source file map](#file-map) or open [the application entry point](https://github.com/UW-Example-Student/MyFavoriteAlbums/blob/76010ab5aa8d8e8c25cc00f87a753466dc413d03/app.R).
+{: class="related" }
+
+## FAQ and glossary
+{: id="faq" class="topic-heading" }
+
+For users and developers
+{: class="audience" }
+
+### Frequently asked questions
+
+#### Which tabs need Submit to show the first results?
+{: id="submit" }
+
+Select **Submit** in **Top Albums by Year**, **Artists’ Albums**, **Favorite Artists**, and **Vinyl**. **Number One Albums** and **Artist Comparison** follow your selections automatically.
+
+#### Why is an album or artist missing?
+{: id="missing-results" }
+
+Searches cover the records in the supplied rankings. Check the year or look up the artist by the name used in the collection. In **Favorite Artists**, lower the minimum album count or clear the EP and live-album exclusion. The app applies the minimum to qualifying releases and displays up to 15 artists.
+
+#### What does a point on Artist Comparison show?
+{: id="chart-points" }
+
+Each point represents one album’s recorded year and rating. Hover over a point to read the album title and artist as well. The lines join recorded releases for each artist.
+
+#### What qualifies for 9 and higher on Vinyl?
+{: id="vinyl-meaning" }
+
+A rating of at least 9 and a blank `Vinyl` field. The field reflects the ownership marks in the collection.
+
+#### Why don’t my CSV edits appear?
+{: id="csv-edits" }
+
+Save `data/album-rankings.csv`, then stop and restart the local app. It reads the CSV at startup. If a row is still missing, check the year, the artist name, and the column format. [CSV fields](#csv-reference).
+
+#### Why does the app fail to start locally?
+{: id="local-startup" }
+
+Run `getwd()` to confirm R is in the project folder. If the Console reports a missing package, install the required packages and run the app again. [Run the app locally](#local-setup).
+
+#### What should I include in a bug report?
+{: id="report-a-problem" }
+
+Include the tab, your selections, what you expected, and what appeared. For a local copy, include the R Console error and say whether you edited the CSV. [Report an app issue](https://github.com/UW-Example-Student/MyFavoriteAlbums/issues).
+
+### Glossary
+{: id="glossary" }
+
+- **Rank.** An album’s position in its year’s list. Rank 1 is the top entry.
+- **Rating.** The numerical score recorded for an album. The supplied data uses whole numbers from 6 to 10.
+- **Average rating.** The arithmetic mean of the ratings for an artist’s included album entries.
+- **EP.** An extended play release. The CSV flags it with `EP`.
+- **Live album.** A live recording flagged with `Live` in the CSV.
+- **Vinyl ownership mark.** The lowercase `v` that marks an album as owned on vinyl in the collection.
+
+Return to [the tab guide](#app-tabs) or go to [the web app instructions](#use-the-app).
 {: class="related" }
